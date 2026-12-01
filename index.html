@@ -3,150 +3,742 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Backend Development coursework, lab experiments, assignments and projects." />
-  <title>Backend Development | Portfolio</title>
-  <style>
-    :root {
-      --bg: #0b1020;
-      --panel: #141b2d;
-      --panel-hover: #192338;
-      --border: #293449;
-      --text: #edf2ff;
-      --muted: #a8b5cf;
-      --green: #79dfb6;
-      --blue: #8fb5ff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(ellipse at top right, #1b2b45 0, var(--bg) 42%);
-      color: var(--text);
-      line-height: 1.7;
-    }
-    a { color: inherit; }
-    .container { width: min(1120px, 90%); margin: auto; }
-    header { padding: 76px 0 34px; }
-    .eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 800; }
-    h1 { font-size: clamp(2.7rem, 7vw, 5.4rem); line-height: 1.06; letter-spacing: -.055em; margin: 16px 0; }
-    .intro { color: var(--muted); font-size: 1.12rem; max-width: 760px; }
-    .profile { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 24px; color: var(--muted); }
-    .profile strong { color: var(--text); }
-    nav { display: flex; flex-wrap: wrap; gap: 10px; padding: 22px 0; margin: 28px 0 48px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    nav a { text-decoration: none; color: var(--muted); background: #171f31; padding: 9px 16px; border-radius: 999px; transition: .2s; }
-    nav a:hover { color: var(--green); background: #202c40; }
-    section { margin: 54px 0; scroll-margin-top: 24px; }
-    h2 { font-size: 1.9rem; letter-spacing: -.035em; margin-bottom: 5px; }
-    .section-sub { color: var(--muted); margin-bottom: 22px; }
-    .cards { display: grid; gap: 14px; }
-    .card {
-      display: grid; grid-template-columns: 150px 1fr; gap: 18px;
-      padding: 21px 23px; background: rgba(20,27,45,.88);
-      border: 1px solid var(--border); border-radius: 18px;
-      transition: transform .2s, border-color .2s, background .2s;
-    }
-    .card:hover { transform: translateY(-2px); border-color: #4d806f; background: var(--panel-hover); }
-    .tag { color: var(--green); font-weight: 750; }
-    .card h3 { font-size: 1.08rem; margin-bottom: 4px; }
-    .card p { color: var(--muted); }
-    .card a { text-decoration-color: #8293ad; text-underline-offset: 3px; }
-    .card a:hover { color: var(--blue); }
-    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .quick { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
-    .quick .number { color: var(--green); font-size: 1.8rem; font-weight: 800; }
-    .quick p { color: var(--muted); }
-    .note { padding: 18px 20px; border: 1px dashed #53627b; border-radius: 14px; color: var(--muted); background: rgba(20,27,45,.5); }
-    footer { border-top: 1px solid var(--border); margin-top: 70px; padding: 28px 0 42px; color: var(--muted); }
-    footer a { color: var(--green); }
-    @media (max-width: 650px) {
-      header { padding-top: 48px; }
-      .card { grid-template-columns: 1fr; gap: 5px; padding: 18px; }
-      .quick-grid { grid-template-columns: 1fr; }
-      h2 { font-size: 1.55rem; }
-    }
-  </style>
+  <meta name="description" content="Backend Development Portfolio by Anant Chaudhary — Lab Experiments, Theory Assignments, Docker Practicals, Daily Log, and Full-Stack Backend Projects." />
+  <title>Backend Development Portfolio | Anant Chaudhary</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="container" id="home">
-    <p class="eyebrow">Learning · Building · Practising</p>
-    <h1>Backend<br />Development</h1>
-    <p class="intro">
-      A collection of my Backend Development coursework, daily practice,
-      laboratory experiments, assignments and projects. This portfolio documents
-      my learning journey across backend technologies and databases.
-    </p>
-    <div class="profile">
-      <span><strong>Student:</strong> Your Name</span>
-      <span><strong>Global ID:</strong> Add your Global ID</span>
-      <span><strong>Repository:</strong> <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT" target="_blank" rel="noopener">BACKEND-DEVELOPMENT ↗</a></span>
+  <nav class="topbar" aria-label="Main navigation">
+    <div class="container topbar-inner">
+      <a class="brand" href="#home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Anant Chaudhary</span>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        Menu ☰
+      </button>
+
+      <div id="nav-links" class="nav-links">
+        <a class="active" href="#home">Home</a>
+        <a href="#daily-log">Daily Log</a>
+        <a href="#lab-experiments">Lab Experiments</a>
+        <a href="#theory-assignments">Theory Assignments</a>
+        <a href="#docker-assignment">Docker Assignment</a>
+        <a href="#lab-exam">Lab Exam</a>
+        <a href="#technologies">Technologies Used</a>
+        <a href="#about">About Me</a>
+      </div>
     </div>
-    <nav aria-label="Main navigation">
-      <a href="#overview">Overview</a>
-      <a href="#lab">Lab Experiments</a>
-      <a href="#assignments">Assignments</a>
-      <a href="#theory">Theory</a>
-      <a href="#projects">Projects</a>
-    </nav>
+  </nav>
+
+  <header class="container hero" id="home">
+    <span class="eyebrow">Learning · Building · Practising</span>
+    <h1>BACKEND DEVELOPMENT PORTFOLIO</h1>
+    <p class="hero-intro">
+      A structured portfolio of my Backend Development coursework, laboratory experiments,
+      theory assignments, containerization practicals, and full-stack API implementations.
+      This repository documents hands-on progression across Node.js, Express.js, EJS,
+      MongoDB, PostgreSQL JSONB, Python (Flask, FastAPI, Django, SQLAlchemy), and Docker.
+    </p>
+
+    <div class="profile-bar">
+      <span><strong>Student Name:</strong> Anant Chaudhary</span>
+      <!-- TODO: Replace the placeholder below with your Global ID -->
+      <span><strong>Global ID:</strong> <span class="placeholder-id">Add your Global ID</span></span>
+      <span>
+        <strong>GitHub:</strong>
+        <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT" target="_blank" rel="noopener noreferrer">
+          chaudharyanant684-spec/BACKEND-DEVELOPMENT ↗
+        </a>
+      </span>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#lab-experiments">Explore Lab Experiments ↓</a>
+      <a class="btn btn-secondary" href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT" target="_blank" rel="noopener noreferrer">
+        View Source Repository ↗
+      </a>
+    </div>
+
+    <div class="stats-grid" aria-label="Coursework summary">
+      <article class="stat-card">
+        <div class="stat-value">08</div>
+        <h2>Lab Experiments</h2>
+        <p>From HTML5 &amp; ES6 fundamentals to Express, MongoDB, JWT Auth, and Django MVT.</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-value">05</div>
+        <h2>Theory &amp; Practice</h2>
+        <p>PostgreSQL JSONB, Microservices Discovery, SQLAlchemy, FastAPI, and Flask APIs.</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-value">02</div>
+        <h2>Docker Practicals</h2>
+        <p>Multi-container Docker Compose (Nginx + Redis) and containerized Java 21 builds.</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-value">01</div>
+        <h2>Notes App Project</h2>
+        <p>Full-stack Notes Management App with Express 5, EJS, and native MongoDB driver.</p>
+      </article>
+    </div>
   </header>
 
   <main class="container">
-    <section id="overview">
-      <h2>My Coursework</h2>
-      <p class="section-sub">A quick overview of the work organised in this repository.</p>
-      <div class="quick-grid">
-        <article class="quick"><div class="number">LAB</div><h3>Lab Experiments</h3><p>Practical exercises and implementation work.</p></article>
-        <article class="quick"><div class="number">01+</div><h3>Assignments</h3><p>Course assignments, presentations and database work.</p></article>
-        <article class="quick"><div class="number">DEV</div><h3>Projects</h3><p>Backend applications and development practice.</p></article>
+    <!-- Daily Log -->
+    <section id="daily-log">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Chronological Practice</p>
+          <h2>Daily Log</h2>
+          <p class="section-sub">Step-by-step progression of practicals, labs, API builds, and theory exercises tracked in this repository.</p>
+        </div>
+        <a class="section-link" href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/commits/main" target="_blank" rel="noopener noreferrer">
+          Commit History ↗
+        </a>
+      </div>
+
+      <div class="entries">
+        <article class="entry">
+          <div class="entry-label">Stage 01 · Web</div>
+          <div class="entry-body">
+            <h3>HTML5 Semantic Elements, Forms &amp; Interactive Components</h3>
+            <p>Built a responsive Backend Development lab portal demonstrating semantic tags, comparison tables, form validation, multimedia, and modal dialogs.</p>
+            <div class="entry-links">
+              <a href="./LAB/EXP1/index.html" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/EXP1" target="_blank" rel="noopener noreferrer">Folder on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-label">Stage 02 · JS</div>
+          <div class="entry-body">
+            <h3>JavaScript Data Utilities &amp; ES6 To-Do Application</h3>
+            <p>Practised arrays, objects, string methods, and an in-memory library book manager, followed by an interactive ES6 To-Do app using classes and event delegation.</p>
+            <div class="entry-links">
+              <a href="./LAB/EXP7_8/index.html" target="_blank" rel="noopener noreferrer">To-Do Demo ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/EXP5" target="_blank" rel="noopener noreferrer">EXP5 ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/EXP7_8" target="_blank" rel="noopener noreferrer">EXP7_8 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-label">Stage 03 · Express</div>
+          <div class="entry-body">
+            <h3>Node.js, Express Routing, EJS Views, Cookies &amp; Sessions</h3>
+            <p>Created Express servers handling route/query parameters, POST login/register forms, server-side EJS templates, HTTP cookies, and session state management.</p>
+            <div class="entry-links">
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/Exp12A" target="_blank" rel="noopener noreferrer">Exp12A ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/EXP12B" target="_blank" rel="noopener noreferrer">EXP12B ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/express-demo/Server.js" target="_blank" rel="noopener noreferrer">Express Demo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-label">Stage 04 · MongoDB</div>
+          <div class="entry-body">
+            <h3>Mongoose User Management &amp; Authenticated JWT Todo REST API</h3>
+            <p>Connected Express applications to MongoDB using Mongoose schemas, bcrypt password hashing, JWT authentication middleware, and user-scoped CRUD endpoints.</p>
+            <div class="entry-links">
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/Experiment%2013A" target="_blank" rel="noopener noreferrer">Experiment 13A ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/Experiment%2013B" target="_blank" rel="noopener noreferrer">Experiment 13B ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-label">Stage 05 · Modeling</div>
+          <div class="entry-body">
+            <h3>Relational &amp; Document Data Modeling (SQLAlchemy &amp; Mongoose)</h3>
+            <p>Designed SQLite tables with foreign keys in SQLAlchemy (Department, Student, Course, Enrollment) and validated MongoDB Blog Post/Comment schemas in Mongoose.</p>
+            <div class="entry-links">
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/THEORY/Lecture15" target="_blank" rel="noopener noreferrer">Lecture 15 Folder ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/Lecture15/README.md" target="_blank" rel="noopener noreferrer">Documentation ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-label">Stage 06 · Full-Stack</div>
+          <div class="entry-body">
+            <h3>Notes Management App &amp; Django To-Do Application</h3>
+            <p>Built a Notes Management web app using Express 5, EJS, and native MongoDB Driver, plus a Django MVT To-Do application with SQLite ORM and custom Admin.</p>
+            <div class="entry-links">
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/Notes%20Management%20App" target="_blank" rel="noopener noreferrer">Notes App ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/Exp15django_todo_app" target="_blank" rel="noopener noreferrer">Django App ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-label">Stage 07 · Python APIs</div>
+          <div class="entry-body">
+            <h3>Student Management REST APIs in Flask &amp; FastAPI</h3>
+            <p>Developed JSON REST endpoints in Flask and a typed FastAPI Student Management API using Pydantic validation models, query filtering, and CRUD routes.</p>
+            <div class="entry-links">
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/Task_3/main.py" target="_blank" rel="noopener noreferrer">FastAPI Task 3 ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/backend-project/app.py" target="_blank" rel="noopener noreferrer">Flask API ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-label">Stage 08 · Infra &amp; DB</div>
+          <div class="entry-body">
+            <h3>Docker Practicals, PostgreSQL JSONB &amp; Service Discovery</h3>
+            <p>Practised Docker Compose (Nginx + Redis) and Java containerization, studied PostgreSQL JSONB with GIN indexing, and researched Consul/Eureka service discovery.</p>
+            <div class="entry-links">
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/Docker-Learning-Practicals" target="_blank" rel="noopener noreferrer">Docker Practicals ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/Assignment2/README.md" target="_blank" rel="noopener noreferrer">Assignment 2 ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/Assignment3/README.md" target="_blank" rel="noopener noreferrer">Assignment 3 ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="lab">
-      <h2>Lab Experiments</h2>
-      <p class="section-sub">Practical exercises completed as part of the course.</p>
-      <div class="cards">
-        <article class="card"><div class="tag">Experiment 1</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">HTML5 Elements</a></h3><p>Created a web page demonstrating HTML5 elements. Open the LAB folder to view the practical files.</p></div></article>
-        <article class="card"><div class="tag">Experiment 5</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">JavaScript Data Utilities</a></h3><p>Practised JavaScript arrays, objects, functions and related data utility work.</p></div></article>
-        <article class="card"><div class="tag">Experiment 7–8</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">ES6 To-Do List</a></h3><p>Worked with JavaScript classes, DOM manipulation, event handling and array methods.</p></div></article>
-        <article class="card"><div class="tag">Experiment 12A–12B</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">Node.js, Express, EJS, Sessions & Cookies</a></h3><p>Practised server setup, EJS templating, sessions and cookies.</p></div></article>
-        <article class="card"><div class="tag">Experiment 13A</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">Mongoose User Management</a></h3><p>Implemented user management concepts including signup, login and user listing.</p></div></article>
-        <article class="card"><div class="tag">Experiment 13B</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">MongoDB Practical</a></h3><p>MongoDB service and database practical work. Open the LAB folder for the experiment files.</p></div></article>
-        <article class="card"><div class="tag">Experiment 15</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">Django Todo Application</a></h3><p>Developed a Todo application using Django.</p></div></article>
+    <!-- Lab Experiments -->
+    <section id="lab-experiments">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">LAB Directory</p>
+          <h2>Lab Experiments</h2>
+          <p class="section-sub">Verified laboratory experiments implemented and documented inside the <code>LAB/</code> folder.</p>
+        </div>
+        <a class="section-link" href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/README.md" target="_blank" rel="noopener noreferrer">
+          LAB Master Index ↗
+        </a>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter lab experiments by technology">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All (8)</button>
+        <button class="filter-btn" type="button" data-filter="frontend" aria-pressed="false">HTML5 &amp; JS</button>
+        <button class="filter-btn" type="button" data-filter="express" aria-pressed="false">Node &amp; Express</button>
+        <button class="filter-btn" type="button" data-filter="mongodb" aria-pressed="false">MongoDB</button>
+        <button class="filter-btn" type="button" data-filter="django" aria-pressed="false">Django</button>
+      </div>
+
+      <div id="lab-grid" class="cards-grid">
+        <article class="card" data-category="frontend">
+          <div>
+            <div class="card-top">
+              <span class="badge">Experiment 01</span>
+              <span class="badge badge-blue">HTML5 · CSS3 · JS</span>
+            </div>
+            <h3>HTML5 Semantic Elements, Forms &amp; Interactive Portal</h3>
+            <p>Responsive single-page lab portal featuring semantic tags, nested lists, comparison tables, validated forms, audio/video elements, and native <code>&lt;dialog&gt;</code> modals.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3 Media Queries</span>
+              <span class="tech-tag">DOM Events</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="demo-link" href="./LAB/EXP1/index.html" target="_blank" rel="noopener noreferrer">Open Live Page ↗</a>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/EXP1/README.md" target="_blank" rel="noopener noreferrer">README ↗</a>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/EXP1" target="_blank" rel="noopener noreferrer">Source Folder ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="frontend">
+          <div>
+            <div class="card-top">
+              <span class="badge">Experiment 05</span>
+              <span class="badge badge-blue">Node.js · ES6</span>
+            </div>
+            <h3>JavaScript Arrays, Objects, Functions &amp; Library Utility</h3>
+            <p>Modular scripts (<code>script.js</code>, <code>script2.js</code>, <code>library.js</code>) demonstrating array/object CRUD, template literals, string splitting, and an in-memory book lookup utility.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">JavaScript ES6</span>
+              <span class="tech-tag">Node.js CLI</span>
+              <span class="tech-tag">Browser Console</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="demo-link" href="./LAB/EXP5/index.html" target="_blank" rel="noopener noreferrer">Open Demo Page ↗</a>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/EXP5/README.md" target="_blank" rel="noopener noreferrer">README ↗</a>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/EXP5" target="_blank" rel="noopener noreferrer">Source Folder ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="frontend">
+          <div>
+            <div class="card-top">
+              <span class="badge">Experiment 07 &amp; 08</span>
+              <span class="badge badge-blue">ES6 · DOM</span>
+            </div>
+            <h3>ES6 To-Do List with DOM Manipulation &amp; Event Delegation</h3>
+            <p>Interactive To-Do List application built with ES6 <code>class Task</code>, arrow functions, object destructuring, spread syntax, <code>map</code>/<code>filter</code>, and delegated click handling.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">ES6 Classes</span>
+              <span class="tech-tag">Event Delegation</span>
+              <span class="tech-tag">DOM API</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="demo-link" href="./LAB/EXP7_8/index.html" target="_blank" rel="noopener noreferrer">Open Live To-Do ↗</a>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/EXP7_8/README.md" target="_blank" rel="noopener noreferrer">README ↗</a>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/EXP7_8" target="_blank" rel="noopener noreferrer">Source Folder ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="express">
+          <div>
+            <div class="card-top">
+              <span class="badge">Experiment 12A</span>
+              <span class="badge badge-blue">Express · EJS</span>
+            </div>
+            <h3>Node.js, Express Routing, Parameters &amp; EJS Templating</h3>
+            <p>Express server inside <code>nodejs-express-lab/</code> implementing plain/HTML/JSON endpoints, route &amp; query params, calculator API, POST auth routes, and EJS views.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Express.js</span>
+              <span class="tech-tag">EJS</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/Exp12A/README.md" target="_blank" rel="noopener noreferrer">README ↗</a>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/Exp12A" target="_blank" rel="noopener noreferrer">Source Folder ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="express">
+          <div>
+            <div class="card-top">
+              <span class="badge">Experiment 12B</span>
+              <span class="badge badge-blue">Cookies · Sessions</span>
+            </div>
+            <h3>Cookies and Session Management in Express.js</h3>
+            <p>Three focused Express servers (<code>cookie-example.js</code>, <code>session-example.js</code>, <code>server.js</code>) using <code>cookie-parser</code> and <code>express-session</code> for stateful login/logout.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">Express 5</span>
+              <span class="tech-tag">cookie-parser</span>
+              <span class="tech-tag">express-session</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/EXP12B/README.md" target="_blank" rel="noopener noreferrer">README ↗</a>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/EXP12B" target="_blank" rel="noopener noreferrer">Source Folder ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="express mongodb">
+          <div>
+            <div class="card-top">
+              <span class="badge">Experiment 13A</span>
+              <span class="badge badge-blue">Mongoose · MongoDB</span>
+            </div>
+            <h3>Express.js &amp; Mongoose User Management System</h3>
+            <p>Express application connected to MongoDB (<code>userdb</code>) with unique schema validation, HTML registration/login forms, duplicate key handling, and user listing.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">Express.js</span>
+              <span class="tech-tag">Mongoose ODM</span>
+              <span class="tech-tag">MongoDB</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/Experiment%2013A/README.md" target="_blank" rel="noopener noreferrer">README ↗</a>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/Experiment%2013A" target="_blank" rel="noopener noreferrer">Source Folder ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="express mongodb">
+          <div>
+            <div class="card-top">
+              <span class="badge">Experiment 13B</span>
+              <span class="badge badge-blue">JWT · bcryptjs · REST</span>
+            </div>
+            <h3>Authenticated REST API (User Auth + Todo CRUD)</h3>
+            <p>Modular Express + Mongoose API with <code>config/</code>, <code>models/</code>, <code>middleware/auth.js</code>, and <code>routes/</code> supporting salted password hashing, 7-day JWTs, and user-scoped Todos.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">jsonwebtoken</span>
+              <span class="tech-tag">bcryptjs</span>
+              <span class="tech-tag">dotenv</span>
+              <span class="tech-tag">Mongoose</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/Experiment%2013B/README.md" target="_blank" rel="noopener noreferrer">README ↗</a>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/Experiment%2013B" target="_blank" rel="noopener noreferrer">Source Folder ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="django">
+          <div>
+            <div class="card-top">
+              <span class="badge">Experiment 15</span>
+              <span class="badge badge-blue">Python · Django MVT</span>
+            </div>
+            <h3>Django To-Do Web Application (MVT + SQLite + Admin)</h3>
+            <p>Full-stack Django project featuring SQLite ORM CRUD, template inheritance (<code>extends</code>/<code>include</code>), organized static CSS/JS/logo assets, and customized <code>TaskAdmin</code>.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Django</span>
+              <span class="tech-tag">SQLite</span>
+              <span class="tech-tag">Django Admin</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/Exp15django_todo_app/README.md" target="_blank" rel="noopener noreferrer">README ↗</a>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/Exp15django_todo_app" target="_blank" rel="noopener noreferrer">Source Folder ↗</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="assignments">
-      <h2>Assignments</h2>
-      <p class="section-sub">Course assignments and presentation work.</p>
-      <div class="cards">
-        <article class="card"><div class="tag">Assignment 2</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/THEORY/Assignment2" target="_blank" rel="noopener">PostgreSQL JSONB & MongoDB</a></h3><p>Worked with PostgreSQL JSONB, nested data queries, updates, indexing and MongoDB concepts.</p></div></article>
-        <article class="card"><div class="tag">Assignment 3</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/THEORY" target="_blank" rel="noopener">Real-Time WebSockets</a></h3><p>Presentation on real-time communication using WebSockets. Open the THEORY folder to view the uploaded presentation.</p></div></article>
+    <!-- Theory Assignments -->
+    <section id="theory-assignments">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">THEORY Directory</p>
+          <h2>Theory Assignments &amp; Lecture Work</h2>
+          <p class="section-sub">Conceptual assignments, architecture studies, data modeling work, and Python/Express theory implementations kept separate from Lab experiments.</p>
+        </div>
+        <a class="section-link" href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/THEORY" target="_blank" rel="noopener noreferrer">
+          Open THEORY Folder ↗
+        </a>
+      </div>
+
+      <div class="entries">
+        <article class="entry">
+          <div class="entry-label">Assignment 2</div>
+          <div class="entry-body">
+            <h3>PostgreSQL as SQL + NoSQL: Working with JSONB</h3>
+            <p>Explored storing hybrid relational + document data in PostgreSQL using <code>JSONB</code>, querying with <code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>@&gt;</code>, and <code>?</code>, GIN indexing performance, and comparing PostgreSQL JSONB vs. MongoDB.</p>
+            <div class="entry-links">
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/Assignment2/README.md" target="_blank" rel="noopener noreferrer">Read Assignment 2 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-label">Assignment 3</div>
+          <div class="entry-body">
+            <h3>Microservices Service Discovery (Consul, Eureka &amp; Dynamic Routing)</h3>
+            <p>Team assignment analyzing service registries, dynamic routing in microservices architectures, HashiCorp Consul vs. Netflix Eureka, and real-world discovery workflows.</p>
+            <div class="entry-links">
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/Assignment3/README.md" target="_blank" rel="noopener noreferrer">Read Assignment 3 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-label">Lecture 15</div>
+          <div class="entry-body">
+            <h3>Data Modeling &amp; Database Interaction (SQLAlchemy &amp; Mongoose)</h3>
+            <p>Built a relational Student Management System using SQLAlchemy + SQLite (<code>student_management.py</code>) and a Mongoose Blog validation demo (<code>blog.js</code>) for Posts and Comments.</p>
+            <div class="entry-links">
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/Lecture15/README.md" target="_blank" rel="noopener noreferrer">Lecture 15 README ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/Lecture15/student_management.py" target="_blank" rel="noopener noreferrer">student_management.py ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/Lecture15/Lecture15_Mongoose/blog.js" target="_blank" rel="noopener noreferrer">blog.js ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-label">Task 3 · FastAPI</div>
+          <div class="entry-body">
+            <h3>Student Management REST API with FastAPI &amp; Pydantic</h3>
+            <p>Implemented full CRUD endpoints (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>), branch query filtering, HTTPException 404 responses, and Pydantic schema validation served via Uvicorn.</p>
+            <div class="entry-links">
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/Task_3/main.py" target="_blank" rel="noopener noreferrer">View main.py ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-label">Theory Demos</div>
+          <div class="entry-body">
+            <h3>Flask Student Management API &amp; Express EJS Demo</h3>
+            <p>Early backend practice applications including a Flask JSON API for student records and an Express.js server rendering dynamic <code>home.ejs</code> and <code>students.ejs</code> views.</p>
+            <div class="entry-links">
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/backend-project/app.py" target="_blank" rel="noopener noreferrer">Flask (THEORY) ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/backend-project/app.py" target="_blank" rel="noopener noreferrer">Flask (Root) ↗</a>
+              <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/THEORY/express-demo/Server.js" target="_blank" rel="noopener noreferrer">Express EJS Demo ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="theory">
-      <h2>Theory & Notes</h2>
-      <p class="section-sub">Written work, lecture notes and supporting material.</p>
-      <div class="cards">
-        <article class="card"><div class="tag">Theory</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/THEORY" target="_blank" rel="noopener">Open Theory Folder</a></h3><p>Browse theory assignments, notes, PDFs and presentations.</p></div></article>
+    <!-- Docker Assignment -->
+    <section id="docker-assignment">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Containers &amp; DevOps</p>
+          <h2>Docker Assignment &amp; Practicals</h2>
+          <p class="section-sub">Hands-on containerization exercises in <code>Docker-Learning-Practicals/</code> covering images, volumes, Compose, and Java builds.</p>
+        </div>
+        <a class="section-link" href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/Docker-Learning-Practicals" target="_blank" rel="noopener noreferrer">
+          Open Docker Folder ↗
+        </a>
+      </div>
+
+      <div class="cards-grid three-col">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">Overview</span>
+              <span class="badge badge-blue">Docker Core</span>
+            </div>
+            <h3>Docker Learning Practicals Guide</h3>
+            <p>Covers Docker Basics, Images &amp; Containers, Volumes &amp; Bind Mounts, Docker Networking, and multi-service orchestration with Ubuntu, Nginx, and Redis.</p>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/Docker-Learning-Practicals/README.md" target="_blank" rel="noopener noreferrer">Read Docker README ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">05 · Compose</span>
+              <span class="badge badge-blue">Nginx + Redis</span>
+            </div>
+            <h3>Multi-Container Docker Compose</h3>
+            <p>Defines a <code>compose.yaml</code> stack orchestrating <code>nginx:alpine</code> (port 8082) with <code>depends_on</code> and <code>redis:alpine</code> configured with AOF persistence via named volume <code>redis-data</code>.</p>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/Docker-Learning-Practicals/05-Docker-Compose/compose.yaml" target="_blank" rel="noopener noreferrer">View compose.yaml ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">06 · Java</span>
+              <span class="badge badge-blue">Dockerfile</span>
+            </div>
+            <h3>Containerized Java 21 Application</h3>
+            <p>Custom <code>Dockerfile</code> built on <code>eclipse-temurin:21-jdk</code> that compiles <code>Hello.java</code> with <code>javac</code> inside <code>/app</code> and executes the application container.</p>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/Docker-Learning-Practicals/06-Java-Docker" target="_blank" rel="noopener noreferrer">View Java Docker Files ↗</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <p class="section-sub">Backend applications and practical development work.</p>
-      <div class="cards">
-        <article class="card"><div class="tag">Project</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/backend-project" target="_blank" rel="noopener">Backend Project</a></h3><p>Open the backend project folder and explore the source code.</p></div></article>
-        <article class="card"><div class="tag">Docker</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/Docker-Learning-Practicals" target="_blank" rel="noopener">Docker Learning Practicals</a></h3><p>Docker-related practical exercises and documentation.</p></div></article>
+    <!-- Lab Exam -->
+    <section id="lab-exam">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Full-Stack Lab Evaluation</p>
+          <h2>Lab Exam &amp; Mini-Project</h2>
+          <p class="section-sub">Server-rendered full-stack web application built with Node.js, Express 5, EJS, and the native MongoDB driver.</p>
+        </div>
+        <a class="section-link" href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB/Notes%20Management%20App" target="_blank" rel="noopener noreferrer">
+          View Project Folder ↗
+        </a>
+      </div>
+
+      <article class="featured-box">
+        <div>
+          <span class="badge">LAB/Notes Management App</span>
+          <h3>Notes Management Application (Express 5 + EJS + Native MongoDB)</h3>
+          <p>
+            A full-stack Notes Management web application built without an ODM, interacting directly with MongoDB
+            using the official <code>mongodb</code> Node.js driver (<code>MongoClient</code> and <code>ObjectId</code>)
+            and rendering dynamic pages with EJS templates and responsive CSS Grid styling.
+          </p>
+          <ul class="feature-list">
+            <li>Connects asynchronously to <code>notes_lab.notes</code> before starting the Express server</li>
+            <li>Server-side rendered views (<code>views/index.ejs</code> &amp; <code>views/new.ejs</code>) with empty-state handling</li>
+            <li>Create, list, categorize, and delete notes by <code>ObjectId</code> via REST-style form routes</li>
+            <li>Responsive two-column desktop grid collapsing cleanly on mobile screens (<code>public/style.css</code>)</li>
+          </ul>
+          <div class="hero-actions" style="margin-top: 18px; margin-bottom: 0;">
+            <a class="btn btn-primary" href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/Notes%20Management%20App/README.md" target="_blank" rel="noopener noreferrer">
+              Read Project Documentation ↗
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/Notes%20Management%20App/server.js" target="_blank" rel="noopener noreferrer">
+              Inspect server.js ↗
+            </a>
+          </div>
+        </div>
+
+        <aside class="meta-panel" aria-label="Notes Management App architecture details">
+          <div class="meta-item">
+            <strong>Runtime &amp; Framework</strong>
+            Node.js + Express.js (^5.2.1)
+          </div>
+          <div class="meta-item">
+            <strong>Templating &amp; UI</strong>
+            EJS (^6.0.1) + HTML5 + CSS3 Grid
+          </div>
+          <div class="meta-item">
+            <strong>Database Driver</strong>
+            Official MongoDB Driver (^7.6.0)
+          </div>
+          <div class="meta-item">
+            <strong>Implemented Routes</strong>
+            <code>GET /</code>, <code>GET /notes/new</code>, <code>POST /notes</code>, <code>POST /notes/:id/delete</code>
+          </div>
+        </aside>
+      </article>
+    </section>
+
+    <!-- Technologies Used -->
+    <section id="technologies">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Technical Stack</p>
+          <h2>Technologies Used</h2>
+          <p class="section-sub">Languages, frameworks, databases, authentication tools, and DevOps technologies practised across this repository.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid three-col">
+        <article class="tech-card">
+          <h3>Languages &amp; Core Web</h3>
+          <div class="pill-list">
+            <span class="pill">JavaScript (ES6+)</span>
+            <span class="pill">Python 3</span>
+            <span class="pill">HTML5</span>
+            <span class="pill">CSS3</span>
+            <span class="pill">Java 21</span>
+            <span class="pill">SQL</span>
+          </div>
+        </article>
+
+        <article class="tech-card">
+          <h3>Backend Frameworks &amp; Views</h3>
+          <div class="pill-list">
+            <span class="pill">Node.js</span>
+            <span class="pill">Express.js (v4 &amp; v5)</span>
+            <span class="pill">Django (MVT)</span>
+            <span class="pill">FastAPI</span>
+            <span class="pill">Flask</span>
+            <span class="pill">EJS Templating</span>
+          </div>
+        </article>
+
+        <article class="tech-card">
+          <h3>Databases &amp; Data Modeling</h3>
+          <div class="pill-list">
+            <span class="pill">MongoDB</span>
+            <span class="pill">Mongoose ODM</span>
+            <span class="pill">Native MongoClient</span>
+            <span class="pill">PostgreSQL (JSONB &amp; GIN)</span>
+            <span class="pill">SQLite</span>
+            <span class="pill">SQLAlchemy ORM</span>
+            <span class="pill">Redis</span>
+          </div>
+        </article>
+
+        <article class="tech-card">
+          <h3>Auth, Security &amp; Validation</h3>
+          <div class="pill-list">
+            <span class="pill">JWT (jsonwebtoken)</span>
+            <span class="pill">bcryptjs</span>
+            <span class="pill">express-session</span>
+            <span class="pill">cookie-parser</span>
+            <span class="pill">Pydantic</span>
+            <span class="pill">Django CSRF</span>
+          </div>
+        </article>
+
+        <article class="tech-card">
+          <h3>Containers &amp; Tooling</h3>
+          <div class="pill-list">
+            <span class="pill">Docker</span>
+            <span class="pill">Docker Compose</span>
+            <span class="pill">Nginx</span>
+            <span class="pill">Uvicorn</span>
+            <span class="pill">Nodemon</span>
+            <span class="pill">Git &amp; GitHub Pages</span>
+          </div>
+        </article>
+
+        <article class="tech-card">
+          <h3>Architecture Concepts</h3>
+          <div class="pill-list">
+            <span class="pill">RESTful APIs</span>
+            <span class="pill">MVC / MVT Patterns</span>
+            <span class="pill">Server-Side Rendering</span>
+            <span class="pill">Service Discovery (Consul/Eureka)</span>
+            <span class="pill">Relational &amp; NoSQL Schemas</span>
+          </div>
+        </article>
       </div>
     </section>
 
-    <p class="note">This portfolio is being updated as more experiments, assignments and project links are completed.</p>
+    <!-- About Me -->
+    <section id="about">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Developer Profile</p>
+          <h2>About Me</h2>
+          <p class="section-sub">Student background and focus areas across backend software engineering.</p>
+        </div>
+      </div>
+
+      <article class="featured-box">
+        <div>
+          <h3>Anant Chaudhary</h3>
+          <p>
+            I am a Computer Science &amp; Engineering student building practical skills in backend
+            web development, API design, database architecture, authentication, and containerization.
+            Through this coursework repository, I have progressed from core HTML5 and ES6 client logic
+            to server-side rendering with Express/EJS and Django, secure JWT-based REST APIs, Python
+            microservices with FastAPI and Flask, and multi-container Docker setups.
+          </p>
+          <ul class="feature-list">
+            <li>Designing clean REST APIs with input validation and proper HTTP status codes</li>
+            <li>Modeling relational schemas (SQLite/PostgreSQL) and document stores (MongoDB)</li>
+            <li>Implementing stateful sessions, HTTP cookies, bcrypt password hashing, and JWT auth</li>
+            <li>Packaging services reproducibly with Dockerfiles and Docker Compose</li>
+          </ul>
+        </div>
+
+        <aside class="meta-panel">
+          <div class="meta-item">
+            <strong>Student Name</strong>
+            Anant Chaudhary
+          </div>
+          <div class="meta-item">
+            <strong>Global ID</strong>
+            <!-- TODO: Replace with your Global ID -->
+            <span class="placeholder-id">Add your Global ID</span>
+          </div>
+          <div class="meta-item">
+            <strong>Repository</strong>
+            <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT" target="_blank" rel="noopener noreferrer" style="color: var(--blue); text-decoration: none;">
+              BACKEND-DEVELOPMENT ↗
+            </a>
+          </div>
+          <div class="meta-item">
+            <strong>Live Portfolio</strong>
+            <a href="https://chaudharyanant684-spec.github.io/BACKEND-DEVELOPMENT/" target="_blank" rel="noopener noreferrer" style="color: var(--green); text-decoration: none;">
+              GitHub Pages Site ↗
+            </a>
+          </div>
+        </aside>
+      </article>
+    </section>
   </main>
 
   <footer>
-    <div class="container">
-      <p>Backend Development Portfolio · <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT" target="_blank" rel="noopener">View source repository on GitHub ↗</a></p>
+    <div class="container footer-inner">
+      <p>Anant Chaudhary · Backend Development Portfolio</p>
+      <div class="footer-links">
+        <a href="#home">Back to Top ↑</a>
+        <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/blob/main/LAB/README.md" target="_blank" rel="noopener noreferrer">LAB Index ↗</a>
+      </div>
     </div>
   </footer>
+
+  <script src="./script.js"></script>
 </body>
 </html>
