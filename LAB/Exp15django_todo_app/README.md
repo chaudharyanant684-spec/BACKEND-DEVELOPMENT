@@ -1,3 +1,4 @@
+{% raw %}
 # Experiment 15: Django To-Do Application
 
 ## 1. Aim
@@ -352,3 +353,4 @@ The application was tested locally in the Django development environment.
 **Framework:** Django  
 **Database:** SQLite  
 **Status:** Enhanced and tested locally.
+{% endraw %}
