@@ -1,6 +1,6 @@
 # Backend Development Portfolio
 
-**Student Name:** Anant Chaudhary  
+**Student Name:** Anant Kumar  
 **Global ID:** Add your Global ID *(placeholder — update as needed)*  
 **Live Portfolio:** [https://chaudharyanant684-spec.github.io/BACKEND-DEVELOPMENT/](https://chaudharyanant684-spec.github.io/BACKEND-DEVELOPMENT/)  
 **Repository:** [https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT](https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT)
