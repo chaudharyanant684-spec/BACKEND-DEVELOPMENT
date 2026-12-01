@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Backend Development coursework, lab experiments, assignments and projects." />
+  <title>Backend Development | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #141b2d;
+      --panel-hover: #192338;
+      --border: #293449;
+      --text: #edf2ff;
+      --muted: #a8b5cf;
+      --green: #79dfb6;
+      --blue: #8fb5ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at top right, #1b2b45 0, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header { padding: 76px 0 34px; }
+    .eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.4rem); line-height: 1.06; letter-spacing: -.055em; margin: 16px 0; }
+    .intro { color: var(--muted); font-size: 1.12rem; max-width: 760px; }
+    .profile { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 24px; color: var(--muted); }
+    .profile strong { color: var(--text); }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; padding: 22px 0; margin: 28px 0 48px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    nav a { text-decoration: none; color: var(--muted); background: #171f31; padding: 9px 16px; border-radius: 999px; transition: .2s; }
+    nav a:hover { color: var(--green); background: #202c40; }
+    section { margin: 54px 0; scroll-margin-top: 24px; }
+    h2 { font-size: 1.9rem; letter-spacing: -.035em; margin-bottom: 5px; }
+    .section-sub { color: var(--muted); margin-bottom: 22px; }
+    .cards { display: grid; gap: 14px; }
+    .card {
+      display: grid; grid-template-columns: 150px 1fr; gap: 18px;
+      padding: 21px 23px; background: rgba(20,27,45,.88);
+      border: 1px solid var(--border); border-radius: 18px;
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #4d806f; background: var(--panel-hover); }
+    .tag { color: var(--green); font-weight: 750; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 4px; }
+    .card p { color: var(--muted); }
+    .card a { text-decoration-color: #8293ad; text-underline-offset: 3px; }
+    .card a:hover { color: var(--blue); }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .quick { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+    .quick .number { color: var(--green); font-size: 1.8rem; font-weight: 800; }
+    .quick p { color: var(--muted); }
+    .note { padding: 18px 20px; border: 1px dashed #53627b; border-radius: 14px; color: var(--muted); background: rgba(20,27,45,.5); }
+    footer { border-top: 1px solid var(--border); margin-top: 70px; padding: 28px 0 42px; color: var(--muted); }
+    footer a { color: var(--green); }
+    @media (max-width: 650px) {
+      header { padding-top: 48px; }
+      .card { grid-template-columns: 1fr; gap: 5px; padding: 18px; }
+      .quick-grid { grid-template-columns: 1fr; }
+      h2 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container" id="home">
+    <p class="eyebrow">Learning · Building · Practising</p>
+    <h1>Backend<br />Development</h1>
+    <p class="intro">
+      A collection of my Backend Development coursework, daily practice,
+      laboratory experiments, assignments and projects. This portfolio documents
+      my learning journey across backend technologies and databases.
+    </p>
+    <div class="profile">
+      <span><strong>Student:</strong> Your Name</span>
+      <span><strong>Global ID:</strong> Add your Global ID</span>
+      <span><strong>Repository:</strong> <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT" target="_blank" rel="noopener">BACKEND-DEVELOPMENT ↗</a></span>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#lab">Lab Experiments</a>
+      <a href="#assignments">Assignments</a>
+      <a href="#theory">Theory</a>
+      <a href="#projects">Projects</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="overview">
+      <h2>My Coursework</h2>
+      <p class="section-sub">A quick overview of the work organised in this repository.</p>
+      <div class="quick-grid">
+        <article class="quick"><div class="number">LAB</div><h3>Lab Experiments</h3><p>Practical exercises and implementation work.</p></article>
+        <article class="quick"><div class="number">01+</div><h3>Assignments</h3><p>Course assignments, presentations and database work.</p></article>
+        <article class="quick"><div class="number">DEV</div><h3>Projects</h3><p>Backend applications and development practice.</p></article>
+      </div>
+    </section>
+
+    <section id="lab">
+      <h2>Lab Experiments</h2>
+      <p class="section-sub">Practical exercises completed as part of the course.</p>
+      <div class="cards">
+        <article class="card"><div class="tag">Experiment 1</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">HTML5 Elements</a></h3><p>Created a web page demonstrating HTML5 elements. Open the LAB folder to view the practical files.</p></div></article>
+        <article class="card"><div class="tag">Experiment 5</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">JavaScript Data Utilities</a></h3><p>Practised JavaScript arrays, objects, functions and related data utility work.</p></div></article>
+        <article class="card"><div class="tag">Experiment 7–8</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">ES6 To-Do List</a></h3><p>Worked with JavaScript classes, DOM manipulation, event handling and array methods.</p></div></article>
+        <article class="card"><div class="tag">Experiment 12A–12B</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">Node.js, Express, EJS, Sessions & Cookies</a></h3><p>Practised server setup, EJS templating, sessions and cookies.</p></div></article>
+        <article class="card"><div class="tag">Experiment 13A</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">Mongoose User Management</a></h3><p>Implemented user management concepts including signup, login and user listing.</p></div></article>
+        <article class="card"><div class="tag">Experiment 13B</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">MongoDB Practical</a></h3><p>MongoDB service and database practical work. Open the LAB folder for the experiment files.</p></div></article>
+        <article class="card"><div class="tag">Experiment 15</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/LAB" target="_blank" rel="noopener">Django Todo Application</a></h3><p>Developed a Todo application using Django.</p></div></article>
+      </div>
+    </section>
+
+    <section id="assignments">
+      <h2>Assignments</h2>
+      <p class="section-sub">Course assignments and presentation work.</p>
+      <div class="cards">
+        <article class="card"><div class="tag">Assignment 2</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/THEORY/Assignment2" target="_blank" rel="noopener">PostgreSQL JSONB & MongoDB</a></h3><p>Worked with PostgreSQL JSONB, nested data queries, updates, indexing and MongoDB concepts.</p></div></article>
+        <article class="card"><div class="tag">Assignment 3</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/THEORY" target="_blank" rel="noopener">Real-Time WebSockets</a></h3><p>Presentation on real-time communication using WebSockets. Open the THEORY folder to view the uploaded presentation.</p></div></article>
+      </div>
+    </section>
+
+    <section id="theory">
+      <h2>Theory & Notes</h2>
+      <p class="section-sub">Written work, lecture notes and supporting material.</p>
+      <div class="cards">
+        <article class="card"><div class="tag">Theory</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/THEORY" target="_blank" rel="noopener">Open Theory Folder</a></h3><p>Browse theory assignments, notes, PDFs and presentations.</p></div></article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <p class="section-sub">Backend applications and practical development work.</p>
+      <div class="cards">
+        <article class="card"><div class="tag">Project</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/backend-project" target="_blank" rel="noopener">Backend Project</a></h3><p>Open the backend project folder and explore the source code.</p></div></article>
+        <article class="card"><div class="tag">Docker</div><div><h3><a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT/tree/main/Docker-Learning-Practicals" target="_blank" rel="noopener">Docker Learning Practicals</a></h3><p>Docker-related practical exercises and documentation.</p></div></article>
+      </div>
+    </section>
+
+    <p class="note">This portfolio is being updated as more experiments, assignments and project links are completed.</p>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Backend Development Portfolio · <a href="https://github.com/chaudharyanant684-spec/BACKEND-DEVELOPMENT" target="_blank" rel="noopener">View source repository on GitHub ↗</a></p>
+    </div>
+  </footer>
+</body>
+</html>
